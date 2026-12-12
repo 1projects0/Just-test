@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GUARD — Bot Dashboard</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f32;--line:#25324a;--muted:#8c9bb5;--text:#edf3ff;--blue:#648cff;--cyan:#55d6e8;--green:#44d6a0;--purple:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1b3260 0,transparent 38%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,select,textarea,input{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:250px;padding:26px 17px;border-right:1px solid var(--line);background:#0c1220;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 9px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#6e91ff,#8b5cf6);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 28px #526fff44}.brand b{font-size:19px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;margin-top:3px}.navlabel{color:#64748b;font-size:10px;letter-spacing:1.5px;font-weight:800;padding:0 11px;margin-bottom:-17px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#9eacc4;padding:12px;border-radius:10px;text-align:left;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1a2945;color:white}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.sidebottom{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;background:#111a2b}.online{color:var(--green);font-size:12px}.main{flex:1;min-width:0;padding:30px clamp(18px,4vw,52px);max-width:1500px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.eyebrow{color:#91a5c7;font-size:11px;font-weight:800;letter-spacing:1.7px}.top h1{font-size:28px;margin:7px 0 0}.user{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#111a2b;padding:8px 13px;border-radius:13px}.avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#496ee8,#9a76ff);display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}.card{background:linear-gradient(145deg,#141e31,#101827);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 14px 40px #0002}.span12{grid-column:span 12}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.card h2{font-size:16px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;line-height:1.5}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{font-size:27px;display:block;margin-top:10px}.pill{font-size:11px;border-radius:99px;padding:5px 9px;background:#17372f;color:#66e5b3}.iconbox{width:39px;height:39px;border-radius:12px;background:#22365b;display:grid;place-items:center;font-size:18px}.sectionhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:17px}.sectionhead h2{font-size:20px;margin:0 0 5px}.serverbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}.serverbar label{color:var(--muted);font-size:12px}.select{background:#0d1525;color:var(--text);border:1px solid #30405c;border-radius:10px;padding:11px 13px;min-width:220px;outline:none}.field{display:grid;gap:8px;margin-top:15px}.field label{font-size:12px;color:#b5c2d8;font-weight:700}.field textarea{width:100%;min-height:190px;resize:vertical;background:#0b1322;border:1px solid #30405c;border-radius:12px;padding:14px;color:#e8efff;line-height:1.6;outline:none}.field textarea:focus,.select:focus{border-color:var(--blue)}.row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid #253149}.row:last-child{border-bottom:0}.row b{font-size:14px}.row small{display:block;color:var(--muted);margin-top:4px;font-size:12px}.toggle{appearance:none;width:43px;height:24px;background:#344258;border-radius:30px;position:relative;cursor:pointer;transition:.2s;flex-shrink:0}.toggle:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.toggle:checked{background:#557eff}.toggle:checked:before{transform:translateX(19px)}.btn{border:0;border-radius:10px;padding:11px 16px;color:white;background:linear-gradient(135deg,#648cff,#8068ed);font-weight:700;box-shadow:0 7px 20px #567cff33}.btn.secondary{background:#1c2a43;border:1px solid #344766;box-shadow:none;color:#dbe7ff}.btn:active{transform:translateY(1px)}.logpreview{background:#0c1423;border:1px solid #263650;border-radius:12px;padding:14px;margin-top:15px}.logitem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #202c40}.logitem:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--purple)}.logitem small{color:var(--muted);display:block;margin-top:3px}.command{display:flex;gap:13px;align-items:center}.cmdicon{width:42px;height:42px;border-radius:12px;background:#26385a;display:grid;place-items:center;font-size:18px}.cmdrow{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #253149}.cmdrow:last-child{border:0}.cmdrow .left{display:flex;align-items:center;gap:12px}.cmdrow p{margin:4px 0 0;color:var(--muted);font-size:12px}.toast{position:fixed;right:24px;bottom:24px;background:#14382f;border:1px solid #26795f;color:#9ff2cf;padding:13px 17px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.page{display:none}.page.active{display:block}.mutednote{color:#788aa7;font-size:11px;margin-top:13px}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+@media(max-width:850px){.sidebar{width:74px;padding:20px 10px}.brand{padding:0 5px}.brand .brandtext,.navlabel,.nav button span,.sidebottom .sidecopy{display:none}.nav button{justify-content:center;font-size:18px}.sidebottom{text-align:center;padding:10px 4px}.span8,.span4{grid-column:span 12}}
+@media(max-width:560px){.app{display:block}.sidebar{width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:12px}.brand{margin-right:auto}.brand .brandtext{display:block}.navlabel,.sidebottom{display:none}.nav{display:flex;gap:3px}.nav button{padding:10px}.nav button span{display:none}.main{padding:22px 14px}.top h1{font-size:23px}.user .username{display:none}.span6{grid-column:span 12}.serverbar .select{width:100%}.sectionhead{flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div class="brandtext"><b>GUARD</b><small>BOT CONTROL CENTER</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="overview">▦ <span>Overview</span></button>
+    <button data-page="logs">▤ <span>Moderation Logs</span></button>
+    <button data-page="commands">⌘ <span>Commands</span></button>
+    <button data-page="rules">☷ <span>Rules Editor</span></button>
+  </nav>
+  <div class="sidebottom"><div class="online">● <span class="sidecopy">Bot online</span></div></div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">DISCORD BOT / DASHBOARD</div><h1 id="pagetitle">Overview</h1></div><div class="user"><div class="avatar">G</div><div class="username"><b>Bot Manager</b><div class="sub">Administrator</div></div></div></header>
+
+<section class="page active" id="overview">
+ <div class="grid">
+  <div class="card span4 stat"><div><div class="sub">Bot status</div><strong>Online</strong><span class="pill">● Connected</span></div><div class="iconbox">✦</div></div>
+  <div class="card span4 stat"><div><div class="sub">Configured servers</div><strong>03</strong><div class="sub">Demo data</div></div><div class="iconbox">▣</div></div>
+  <div class="card span4 stat"><div><div class="sub">Active commands</div><strong>03</strong><div class="sub">Intro · Rules · Ask</div></div><div class="iconbox">⌘</div></div>
+  <div class="card span8"><div class="sectionhead"><div><h2>Quick setup</h2><div class="sub">Configure where your bot works.</div></div><span class="pill">Ready to configure</span></div>
+   <div class="row"><div><b>Moderation logs</b><small>One channel for timeout, kick, ban and other moderation actions.</small></div><button class="btn secondary" onclick="go('logs')">Configure</button></div>
+   <div class="row"><div><b>Slash commands</b><small>Select which servers can use /intro, /rules and /ask.</small></div><button class="btn secondary" onclick="go('commands')">Configure</button></div>
+   <div class="row"><div><b>Rules message</b><small>Choose the server and edit the text sent by /rules.</small></div><button class="btn secondary" onclick="go('rules')">Edit rules</button></div>
+  </div>
+  <div class="card span4"><h2>Recent activity</h2><div class="sub">Example moderation events</div><div class="logpreview"><div class="logitem"><span class="dot"></span><div><b>Member timed out</b><small>Demo event · 2 min ago</small></div></div><div class="logitem"><span class="dot" style="background:#ff9b71"></span><div><b>Member kicked</b><small>Demo event · 18 min ago</small></div></div><div class="logitem"><span class="dot" style="background:#ff6f91"></span><div><b>Member banned</b><small>Demo event · 1 hour ago</small></div></div></div></div>
+ </div>
+</section>
+
+<section class="page" id="logs">
+ <div class="card">
+  <div class="sectionhead"><div><h2>Moderation Logs</h2><div class="sub">All moderation events go to one selected channel. No separate log categories.</div></div><span class="pill">Single category</span></div>
+  <div class="serverbar"><label for="logserver">Select server</label><select class="select" id="logserver"><option>Pixel Paradise</option><option>Block Warriors</option><option>Gaming Community</option></select></div>
+  <div class="field"><label for="logchannel">LOG CHANNEL</label><select class="select" id="logchannel"><option># mod-logs</option><option># staff-logs</option><option># bot-logs</option><option># audit</option></select></div>
+  <h2 style="margin-top:25px">Events to record</h2><div class="sub">Choose which moderation actions appear in this channel.</div>
+  <div class="row"><div><b>Timeout</b><small>Member timeout and timeout removal</small></div><input class="toggle" type="checkbox" checked></div>
+  <div class="row"><div><b>Kick</b><small>Member removed from the server</small></div><input class="toggle" type="checkbox" checked></div>
+  <div class="row"><div><b>Ban / Unban</b><small>Member ban and ban removal</small></div><input class="toggle" type="checkbox" checked></div>
+  <div class="row"><div><b>Warnings</b><small>Warnings issued by your bot</small></div><input class="toggle" type="checkbox" checked></div>
+  <div class="row"><div><b>Message purge</b><small>Bulk message deletion by moderators</small></div><input class="toggle" type="checkbox" checked></div>
+  <div class="row"><div><b>Nickname / role moderation</b><small>Moderation-related member changes</small></div><input class="toggle" type="checkbox"></div>
+  <div class="logpreview"><b>Log preview</b><div class="logitem"><span class="dot"></span><div><b>Timeout applied</b><small>@Member · Moderator: @Staff · Reason: Spam</small></div></div><div class="logitem"><span class="dot" style="background:#ff9b71"></span><div><b>Member kicked</b><small>@Member · Moderator: @Staff · Reason: Rule violation</small></div></div></div>
+  <p class="mutednote">Demo UI: channel list and event settings are placeholders until connected to your bot API.</p>
+  <button class="btn" onclick="save()">Save moderation log settings</button>
+ </div>
+</section>
+
+<section class="page" id="commands">
+ <div class="card">
+  <div class="sectionhead"><div><h2>Command Access</h2><div class="sub">Enable each command only in the servers you choose.</div></div></div>
+  <div class="serverbar"><label for="cmdserver">Server view</label><select class="select" id="cmdserver"><option value="all">All servers</option><option>Pixel Paradise</option><option>Block Warriors</option><option>Gaming Community</option></select></div>
+  <div class="cmdrow"><div class="left"><div class="cmdicon">👋</div><div><b>/intro</b><p>Member introduction command</p></div></div><input class="toggle cmdtoggle" data-command="intro" type="checkbox" checked></div>
+  <div class="cmdrow"><div class="left"><div class="cmdicon">📜</div><div><b>/rules</b><p>Display this server's rules</p></div></div><input class="toggle cmdtoggle" data-command="rules" type="checkbox" checked></div>
+  <div class="cmdrow"><div class="left"><div class="cmdicon">💬</div><div><b>/ask</b><p>Ask your bot a question</p></div></div><input class="toggle cmdtoggle" data-command="ask" type="checkbox"></div>
+  <p class="mutednote">Select a server above to configure command access independently. This is a frontend prototype; it does not change Discord command permissions yet.</p>
+  <button class="btn" onclick="save()">Save command settings</button>
+ </div>
+</section>
+
+<section class="page" id="rules">
+ <div class="card">
+  <div class="sectionhead"><div><h2>Rules Editor</h2><div class="sub">Set a different rules message for each server.</div></div></div>
+  <div class="serverbar"><label for="rulesserver">Choose server</label><select class="select" id="rulesserver"><option>Pixel Paradise</option><option>Block Warriors</option><option>Gaming Community</option></select></div>
+  <div class="field"><label for="rulestext">RULES MESSAGE</label><textarea id="rulestext" placeholder="Write your server rules here...">1. Respect all members.
+2. No spam or unwanted advertising.
+3. No harassment, hate speech or threats.
+4. Follow Discord's Terms of Service.
+5. Listen to moderators and staff.</textarea></div>
+  <div class="sub" style="margin-top:10px">This is the text that the /rules command will send for the selected server.</div>
+  <button class="btn" style="margin-top:18px" onclick="save()">Save rules for this server</button>
+ </div>
+</section>
+</main></div>
+<div class="toast" id="toast">✓ Settings saved in this demo.</div>
+<script>
+const titles={overview:"Overview",logs:"Moderation Logs",commands:"Command Access",rules:"Rules Editor"};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pagetitle').textContent=titles[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function save(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+const cmdStates={};
+document.querySelectorAll('.cmdtoggle').forEach(t=>t.addEventListener('change',()=>{cmdStates[t.dataset.command]=t.checked}));
+document.getElementById('cmdserver').addEventListener('change',()=>{});
+document.getElementById('rulesserver').addEventListener('change',()=>{});
+</script>
+</body></html>
